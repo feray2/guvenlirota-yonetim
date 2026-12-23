@@ -1,5 +1,68 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Güvenli Rota | Yönetim</title><style> *{box-sizing:border-box}body{margin:0;background:#0b1524;color:#eef5ff;font:17px system-ui}main{max-width:580px;margin:auto;padding:22px}header{color:#59ddc3;font-weight:800;letter-spacing:2px}h1{font-size:32px}p{line-height:1.5}section{background:#16263a;border-radius:20px;padding:20px;margin:16px 0}button{border:0;border-radius:12px;padding:16px;background:#59ddc3;color:#09231f;font:bold 17px system-ui;width:100%;margin:7px 0;cursor:pointer}button:disabled{opacity:.45}small{color:#b5c7d9}#arena{height:220px;background:#08121e;position:relative;border-radius:14px;overflow:hidden}#dot{position:absolute;width:24px;height:24px;border-radius:50%;background:#ffd35a;transform:translate(-50%,-50%)}video{width:100%;max-height:150px;object-fit:contain;transform:scaleX(-1)}#shape{font-size:90px;text-align:center;min-height:130px}#react{height:150px;background:#a33d4c;color:white}#react.go{background:#159966}pre{white-space:pre-wrap;line-height:1.6}label{display:block;line-height:1.5}input{width:20px;height:20px} [hidden]{display:none!important}input[type=number],input[type=text],select{width:100%;height:auto;padding:12px;background:#0b1524;color:white;border:1px solid #52677e;border-radius:8px;font:inherit;margin:6px 0 12px}.notice{padding:16px;border:2px solid;border-radius:14px;margin:12px 0}.green{border-color:#55d6a0;background:#12392f}.yellow{border-color:#f4c65c;background:#453719}.red{border-color:#ff8791;background:#54252e}.muted{background:#263c54;color:#fff}.bar{height:12px;background:#58d9c4;border-radius:6px;max-width:100%}.chartrow{margin:12px 0}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #52677e;text-align:left}a{color:#59ddc3}#shape{min-height:180px;display:grid;place-items:center;background:#20374d;border:2px solid #59758d;border-radius:16px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}#tap{min-height:80px;touch-action:none;user-select:none;-webkit-user-select:none}#shape.hit{background:#174d39;border-color:#59ddc3}#shape.wrong{background:#54252e;border-color:#ff8791}#feedback{min-height:3em;font-weight:bold}#tap:focus-visible,#shape:focus-visible{outline:3px solid #ffd35a}main{max-width:900px}input[type=email],input[type=password],input[type=date]{width:100%;height:auto;padding:12px;background:#0b1524;color:white;border:1px solid #52677e;border-radius:8px;font:inherit;margin:6px 0 12px}.red,.yellow,.green{padding:5px;border-radius:5px} .tablewrap{overflow:auto}td,th{white-space:nowrap}</style></head><body><main><header>GÜVENLİ ROTA AI / v0.9.1 DEMO</header><h1>Sincan | Merkezi istasyon</h1><p>Herkese açık yarışma demosu: yalnızca sentetik puanlar. Gerçek sürücü bilgisi veya gerçek test sonucu içermez. Renkler klinik risk eşiği değildir.</p><section id="panel"><label>Tarih<input id="date" type="date"></label><div id="stats"></div><div class="tablewrap"><table><thead><tr><th>Demo sürücü</th><th>Sabah</th><th>Akşam</th><th>Son örnek uyarı</th></tr></thead><tbody id="rows"></tbody></table></div><button id="refresh">Yenile</button></section><p id="status" role="status"></p></main><script type="module">const $=id=>document.getElementById(id);const root='https://zmaklmnjhyibzsilrket.supabase.co',key='sb_publishable_DPcDigqK6hfEV_2JSsCvcQ_rqjRuI9e';let token=null,me=null;
-async function api(path,opts={}){const r=await fetch(root+path,{...opts,cache:'no-store',headers:{apikey:key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...opts.headers}});if(!r.ok){let e;try{e=await r.json()}catch{}throw Error(r.status===409?'Bu gün ve oturum için zaten kayıt var.':(e?.message||'Bağlantı hatası '+r.status))}const t=await r.text();return t?JSON.parse(t):null}
-
-function day(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
-let interval;const labels={red:'Kırmızı',yellow:'Sarı',green:'Yeşil'};async function refresh(){try{const d=$('date').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;const rows=await api('/rest/v1/rota091_public_demo?select=driver,slot,score,level,created_at&day=eq.'+d+'&order=created_at.desc');$('rows').replaceChildren();for(let i=1;i<=8;i++){const code='DEMO'+String(i).padStart(3,'0'),r=rows.filter(x=>x.driver===code),a=r.find(x=>x.slot==='am'),p=r.find(x=>x.slot==='pm'),tr=document.createElement('tr');for(const t of ['Örnek Şoför '+i,a?.score??'—',p?.score??'—',labels[r[0]?.level]??'Bekliyor']){const td=document.createElement('td');td.textContent=t;tr.append(td)}if(r[0])tr.lastChild.className=r[0].level;$('rows').append(tr)}$('stats').textContent='Sabah: '+rows.filter(x=>x.slot==='am').length+'/8 · Akşam: '+rows.filter(x=>x.slot==='pm').length+'/8 · Kırmızı örnek: '+rows.filter(x=>x.level==='red').length;$('status').textContent='Son yenileme: '+new Date().toLocaleTimeString('tr-TR')}catch(e){$('status').textContent=e.message}}$('date').value=day();$('date').onchange=refresh;$('refresh').onclick=refresh;refresh();interval=setInterval(refresh,5000);</script></body></html>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1524"><title>Güvenli Rota | Başşoför</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1524;color:#eef5ff;font:16px system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1050px;margin:0 auto;padding:24px 16px 55px}header{font-weight:850;letter-spacing:1.8px;color:#59ddc3;font-size:15px}h1{font-size:clamp(24px,4vw,36px);margin:12px 0}p{line-height:1.5;color:#c9d6e8}section{padding:22px;background:#16263a;border-radius:18px;margin:20px 0}label{display:block;margin:12px 0;color:#d8e5f4}input{display:block;width:100%;margin-top:6px;padding:13px;border:1px solid #52677e;border-radius:9px;background:#0b1524;color:#fff;font:inherit}button{border:0;border-radius:11px;padding:12px 18px;background:#59ddc3;color:#082820;font:700 16px system-ui;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.muted{background:#32475c;color:#fff}.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.login{max-width:510px}.minor{font-size:13px;color:#a8b9cc}#message{min-height:24px;color:#fbd58d}#dataMessage{min-height:22px;color:#ced9e8}#userEmail{color:#c6e1dc;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:12px;border-bottom:1px solid #455b72;text-align:left}th{color:#c1d7ef}tr:hover td{background:rgba(255,255,255,.025)}.tablewrap{overflow-x:auto}.score{font-weight:750;font-variant-numeric:tabular-nums}.code{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:40px;font-size:12px;font-weight:800;white-space:nowrap}.green{background:#124737;color:#9cf5cb}.yellow{background:#554316;color:#ffe49a}.red{background:#61252d;color:#ffbbc1}.unclassified{background:#30445b;color:#dce4f0}.topline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}.datebox{max-width:220px}.stats{margin:14px 0;color:#d5e5ef;font-weight:650}[hidden]{display:none!important}
+</style></head><body><main><header>GÜVENLİ ROTA AI / PROTOTİP</header><h1>Başşoför sonuç paneli</h1><p>Deneysel performans sonuçları. Renk kodları klinik risk eşikleri veya sürüş izni değildir.</p>
+<section id="loginSection" class="login"><h2>Yetkili girişi</h2><p class="minor">Supabase başşoför hesabının gerçek e-posta adresi ve parolasını girin. Yeni hesap oluşturulmaz.</p><form id="loginForm"><label>E-posta<input id="email" type="email" autocomplete="username" required></label><label>Parola<input id="password" type="password" autocomplete="current-password" required></label><button id="loginButton" type="submit">Giriş yap</button></form><p id="message" role="status"></p></section>
+<section id="panel" hidden><div class="topline"><div>Oturum: <strong id="userEmail"></strong></div><button id="logout" type="button" class="muted">Çıkış yap</button></div><div class="topline"><label class="datebox">Tarih<input id="date" type="date"></label><button id="refresh" type="button">Yenile</button></div><div id="stats" class="stats"></div><div class="tablewrap"><table><thead><tr><th>Sürücü adı soyadı</th><th>Sabah /100</th><th>Akşam /100</th><th>Son renk kodu</th></tr></thead><tbody id="rows"></tbody></table></div><p id="dataMessage" role="status"></p><p class="minor">Yalnızca seçili tarihte kayıtlı sonuçlar gösterilir. Renk atanmamışsa “Sınıflandırılmadı” yazılır.</p></section>
+</main><script type="module">
+const $=id=>document.getElementById(id);
+const root='https://zmaklmnjhyibzsilrket.supabase.co',key='sb_publishable_DPcDigqK6hfEV_2JSsCvcQ_rqjRuI9e';
+let session=null,busy=false;
+const STORE='gr_bassofor_session_v1';
+const labels={red:'Kırmızı',yellow:'Sarı',green:'Yeşil',unclassified:'Sınıflandırılmadı'};
+const colors={red:'red',yellow:'yellow',green:'green'};
+function today(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch{return new Date().toISOString().slice(0,10)}}
+function setMessage(s){$('message').textContent=s}
+function setDataMessage(s){$('dataMessage').textContent=s}
+function storageGet(){try{return JSON.parse(sessionStorage.getItem(STORE)||'null')}catch{return null}}
+function storageSet(s){try{if(s)sessionStorage.setItem(STORE,JSON.stringify(s));else sessionStorage.removeItem(STORE)}catch{}}
+async function request(path,{method='GET',body,accessToken}={}){
+ const response=await fetch(root+path,{method,cache:'no-store',headers:{'apikey':key,'Content-Type':'application/json',...(accessToken?{'Authorization':'Bearer '+accessToken}:{})},...(body?{body:JSON.stringify(body)}:{})});
+ let data=null;const text=await response.text();if(text){try{data=JSON.parse(text)}catch{data={message:text.slice(0,250)}}}
+ if(!response.ok)throw new Error(data?.msg||data?.error_description||data?.message||'HTTP '+response.status);
+ return data;
+}
+async function refreshToken(){
+ if(!session?.refresh_token)throw new Error('Oturum yok.');
+ const d=await request('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:session.refresh_token}});
+ session={...d,obtained_at:Date.now()};storageSet(session);return session;
+}
+async function ensureToken(){
+ if(!session?.access_token)throw new Error('Oturum açın.');
+ if(Date.now()-session.obtained_at > (Number(session.expires_in||3600)-100)*1000)await refreshToken();
+ return session.access_token;
+}
+function authenticated(email){$('loginSection').hidden=true;$('panel').hidden=false;$('userEmail').textContent=email||'Yetkili';$('password').value=''}
+function signedOut(){session=null;storageSet(null);$('panel').hidden=true;$('loginSection').hidden=false;$('rows').replaceChildren();setDataMessage('');$('password').value=''}
+function scoreText(r){return r&&Number.isInteger(r.score)&&r.score>=0&&r.score<=100?`${r.score}/100`:'—'}
+function cell(row,text,klass=''){const td=document.createElement('td');td.textContent=text;if(klass)td.className=klass;row.append(td);return td}
+function codeCell(row,last){const td=document.createElement('td');if(last){const mark=document.createElement('span');const level=String(last.level||'unclassified').toLowerCase();mark.className='code '+(colors[level]||'unclassified');mark.textContent=labels[level]||'Sınıflandırılmadı';td.append(mark)}else{td.textContent='—'}row.append(td)}
+async function load(){
+ if(!session||busy)return;busy=true;$('refresh').disabled=true;setDataMessage('Yükleniyor…');
+ try{
+  const d=$('date').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d))throw new Error('Geçerli bir tarih seçin.');
+  const token=await ensureToken();
+  const fields='driver_name,slot,score,level,created_at,day';
+  const q='/rest/v1/rota_real_results?select='+encodeURIComponent(fields)+'&day=eq.'+encodeURIComponent(d)+'&order=created_at.desc&limit=1000';
+  const rows=await request(q,{accessToken:token});if(!Array.isArray(rows))throw new Error('Sonuçlar okunamadı.');
+  const grouped=new Map();
+  for(const r of rows){const name=String(r.driver_name||'').trim();if(!name)continue;const group=grouped.get(name)||{name,am:null,pm:null,last:r};if(r.slot==='am'&&!group.am)group.am=r;if(r.slot==='pm'&&!group.pm)group.pm=r;grouped.set(name,group)}
+  $('rows').replaceChildren();for(const group of grouped.values()){const tr=document.createElement('tr');cell(tr,group.name);cell(tr,scoreText(group.am),'score');cell(tr,scoreText(group.pm),'score');codeCell(tr,group.last);$('rows').append(tr)}
+  $('stats').textContent=`${grouped.size} sürücü · Sabah ${[...grouped.values()].filter(x=>x.am).length} · Akşam ${[...grouped.values()].filter(x=>x.pm).length} · Toplam ${rows.length} kayıt`;
+  setDataMessage(rows.length?'Son yenileme: '+new Date().toLocaleTimeString('tr-TR'):'Bu tarihte görüntülenebilir sonuç bulunamadı. Hesabın okuma izni yoksa da sonuçlar boş görünebilir.');
+ }catch(err){setDataMessage('Sonuçlar yüklenemedi: '+err.message+' (Oturum süresi dolduysa çıkış yapıp yeniden giriş yapın.)')}
+ finally{busy=false;$('refresh').disabled=false}
+}
+$('loginForm').addEventListener('submit',async ev=>{
+ ev.preventDefault();$('loginButton').disabled=true;setMessage('Giriş kontrol ediliyor…');
+ try{
+  const email=$('email').value.trim(),password=$('password').value;
+  const d=await request('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}});
+  if(!d?.access_token)throw new Error('Giriş yanıtında oturum bilgisi bulunamadı.');
+  session={...d,obtained_at:Date.now()};storageSet(session);setMessage('');authenticated(d.user?.email||email);await load();
+ }catch(err){setMessage('Giriş yapılamadı: '+err.message)}finally{$('loginButton').disabled=false}
+});
+$('logout').addEventListener('click',()=>{const access=session?.access_token;signedOut();if(access)request('/auth/v1/logout',{method:'POST',accessToken:access}).catch(()=>{})});
+$('refresh').addEventListener('click',load);$('date').addEventListener('change',load);$('date').value=today();
+(async()=>{const previous=storageGet();if(!previous?.access_token)return;session=previous;try{await ensureToken();authenticated(previous.user?.email);await load()}catch{signedOut()}})();
+</script></body></html>
