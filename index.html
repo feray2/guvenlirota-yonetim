@@ -1,68 +1,26 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1524"><title>Güvenli Rota | Başşoför</title>
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1524"><title>Güvenli Rota | Başşoför Paneli</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0b1524;color:#eef5ff;font:16px system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1050px;margin:0 auto;padding:24px 16px 55px}header{font-weight:850;letter-spacing:1.8px;color:#59ddc3;font-size:15px}h1{font-size:clamp(24px,4vw,36px);margin:12px 0}p{line-height:1.5;color:#c9d6e8}section{padding:22px;background:#16263a;border-radius:18px;margin:20px 0}label{display:block;margin:12px 0;color:#d8e5f4}input{display:block;width:100%;margin-top:6px;padding:13px;border:1px solid #52677e;border-radius:9px;background:#0b1524;color:#fff;font:inherit}button{border:0;border-radius:11px;padding:12px 18px;background:#59ddc3;color:#082820;font:700 16px system-ui;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.muted{background:#32475c;color:#fff}.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.login{max-width:510px}.minor{font-size:13px;color:#a8b9cc}#message{min-height:24px;color:#fbd58d}#dataMessage{min-height:22px;color:#ced9e8}#userEmail{color:#c6e1dc;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:12px;border-bottom:1px solid #455b72;text-align:left}th{color:#c1d7ef}tr:hover td{background:rgba(255,255,255,.025)}.tablewrap{overflow-x:auto}.score{font-weight:750;font-variant-numeric:tabular-nums}.code{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:40px;font-size:12px;font-weight:800;white-space:nowrap}.green{background:#124737;color:#9cf5cb}.yellow{background:#554316;color:#ffe49a}.red{background:#61252d;color:#ffbbc1}.unclassified{background:#30445b;color:#dce4f0}.topline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}.datebox{max-width:220px}.stats{margin:14px 0;color:#d5e5ef;font-weight:650}[hidden]{display:none!important}
-</style></head><body><main><header>GÜVENLİ ROTA AI / PROTOTİP</header><h1>Başşoför sonuç paneli</h1><p>Deneysel performans sonuçları. Renk kodları klinik risk eşikleri veya sürüş izni değildir.</p>
-<section id="loginSection" class="login"><h2>Yetkili girişi</h2><p class="minor">Supabase başşoför hesabının gerçek e-posta adresi ve parolasını girin. Yeni hesap oluşturulmaz.</p><form id="loginForm"><label>E-posta<input id="email" type="email" autocomplete="username" required></label><label>Parola<input id="password" type="password" autocomplete="current-password" required></label><button id="loginButton" type="submit">Giriş yap</button></form><p id="message" role="status"></p></section>
-<section id="panel" hidden><div class="topline"><div>Oturum: <strong id="userEmail"></strong></div><button id="logout" type="button" class="muted">Çıkış yap</button></div><div class="topline"><label class="datebox">Tarih<input id="date" type="date"></label><button id="refresh" type="button">Yenile</button></div><div id="stats" class="stats"></div><div class="tablewrap"><table><thead><tr><th>Sürücü adı soyadı</th><th>Sabah /100</th><th>Akşam /100</th><th>Son renk kodu</th></tr></thead><tbody id="rows"></tbody></table></div><p id="dataMessage" role="status"></p><p class="minor">Yalnızca seçili tarihte kayıtlı sonuçlar gösterilir. Renk atanmamışsa “Sınıflandırılmadı” yazılır.</p></section>
+*{box-sizing:border-box}body{margin:0;background:#0b1524;color:#eef5ff;font:16px system-ui,-apple-system,sans-serif}main{max-width:1040px;margin:auto;padding:22px}header{color:#59ddc3;font-weight:800;letter-spacing:1.5px}h1{font-size:clamp(25px,5vw,38px);margin:22px 0 10px}p{line-height:1.5;color:#c5d4e4}section{background:#16263a;border-radius:18px;padding:20px;margin:18px 0}label{display:block;margin-bottom:12px;font-weight:600}input[type=date]{display:block;background:#0b1524;border:1px solid #52677e;border-radius:10px;padding:12px;color:white;font:inherit;margin-top:7px;max-width:260px;width:100%}button{background:#59ddc3;border:0;border-radius:12px;padding:14px 22px;color:#09231f;font-weight:750;font-size:16px;cursor:pointer}button:disabled{opacity:.65}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:13px 10px;border-bottom:1px solid #405269}th{color:#c4d5e8;font-size:14px}td{font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}.row{display:flex;align-items:end;justify-content:space-between;gap:15px;flex-wrap:wrap}.summary{margin:14px 0 0;color:#c4d5e8}.badge{display:inline-block;border-radius:8px;padding:5px 8px;font-size:13px;font-weight:700}.green{background:#103c30;color:#8bf5ca}.yellow{background:#4b390a;color:#ffe098}.red{background:#52202b;color:#ffaeba}.unknown{background:#30445a;color:#d5e4f4}.notice{border-left:3px solid #59ddc3;padding-left:12px;font-size:14px}.error{color:#ffb5be}#status{min-height:24px;font-size:14px}small{color:#afc2d6}
+</style></head><body><main><header>GÜVENLİ ROTA AI / PROTOTİP</header><h1>Başşoför sonuç paneli</h1><p class="notice">Bu prototip ekranındaki ad-soyad ve bireysel test sonuçları herkese açık olarak görüntülenebilir. Puanlar deneysel performans ölçümüdür; yorgunluk tanısı veya sürüş izni değildir.</p>
+<section><div class="row"><label>Tarih<input id="date" type="date"></label><button id="refresh" type="button">Yenile</button></div><div id="summary" class="summary"></div><div class="scroll"><table><thead><tr><th>Sürücü</th><th>Sabah</th><th>Sabah kodu</th><th>Akşam</th><th>Akşam kodu</th></tr></thead><tbody id="rows"></tbody></table></div><p id="status" role="status" aria-live="polite"></p><small>Renk kodları kaydedilen veriden alınır. “Sınıflandırılmadı” yeni bir renk eşiği uygulanmadığını gösterir.</small></section>
 </main><script type="module">
+const root='https://zmaklmnjhyibzsilrket.supabase.co';
+const apiKey='sb_publishable_DPcDigqK6hfEV_2JSsCvcQ_rqjRuI9e';
 const $=id=>document.getElementById(id);
-const root='https://zmaklmnjhyibzsilrket.supabase.co',key='sb_publishable_DPcDigqK6hfEV_2JSsCvcQ_rqjRuI9e';
-let session=null,busy=false;
-const STORE='gr_bassofor_session_v1';
 const labels={red:'Kırmızı',yellow:'Sarı',green:'Yeşil',unclassified:'Sınıflandırılmadı'};
-const colors={red:'red',yellow:'yellow',green:'green'};
-function today(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch{return new Date().toISOString().slice(0,10)}}
-function setMessage(s){$('message').textContent=s}
-function setDataMessage(s){$('dataMessage').textContent=s}
-function storageGet(){try{return JSON.parse(sessionStorage.getItem(STORE)||'null')}catch{return null}}
-function storageSet(s){try{if(s)sessionStorage.setItem(STORE,JSON.stringify(s));else sessionStorage.removeItem(STORE)}catch{}}
-async function request(path,{method='GET',body,accessToken}={}){
- const response=await fetch(root+path,{method,cache:'no-store',headers:{'apikey':key,'Content-Type':'application/json',...(accessToken?{'Authorization':'Bearer '+accessToken}:{})},...(body?{body:JSON.stringify(body)}:{})});
- let data=null;const text=await response.text();if(text){try{data=JSON.parse(text)}catch{data={message:text.slice(0,250)}}}
- if(!response.ok)throw new Error(data?.msg||data?.error_description||data?.message||'HTTP '+response.status);
- return data;
-}
-async function refreshToken(){
- if(!session?.refresh_token)throw new Error('Oturum yok.');
- const d=await request('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:session.refresh_token}});
- session={...d,obtained_at:Date.now()};storageSet(session);return session;
-}
-async function ensureToken(){
- if(!session?.access_token)throw new Error('Oturum açın.');
- if(Date.now()-session.obtained_at > (Number(session.expires_in||3600)-100)*1000)await refreshToken();
- return session.access_token;
-}
-function authenticated(email){$('loginSection').hidden=true;$('panel').hidden=false;$('userEmail').textContent=email||'Yetkili';$('password').value=''}
-function signedOut(){session=null;storageSet(null);$('panel').hidden=true;$('loginSection').hidden=false;$('rows').replaceChildren();setDataMessage('');$('password').value=''}
-function scoreText(r){return r&&Number.isInteger(r.score)&&r.score>=0&&r.score<=100?`${r.score}/100`:'—'}
-function cell(row,text,klass=''){const td=document.createElement('td');td.textContent=text;if(klass)td.className=klass;row.append(td);return td}
-function codeCell(row,last){const td=document.createElement('td');if(last){const mark=document.createElement('span');const level=String(last.level||'unclassified').toLowerCase();mark.className='code '+(colors[level]||'unclassified');mark.textContent=labels[level]||'Sınıflandırılmadı';td.append(mark)}else{td.textContent='—'}row.append(td)}
-async function load(){
- if(!session||busy)return;busy=true;$('refresh').disabled=true;setDataMessage('Yükleniyor…');
- try{
-  const d=$('date').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d))throw new Error('Geçerli bir tarih seçin.');
-  const token=await ensureToken();
-  const fields='driver_name,slot,score,level,created_at,day';
-  const q='/rest/v1/rota_real_results?select='+encodeURIComponent(fields)+'&day=eq.'+encodeURIComponent(d)+'&order=created_at.desc&limit=1000';
-  const rows=await request(q,{accessToken:token});if(!Array.isArray(rows))throw new Error('Sonuçlar okunamadı.');
-  const grouped=new Map();
-  for(const r of rows){const name=String(r.driver_name||'').trim();if(!name)continue;const group=grouped.get(name)||{name,am:null,pm:null,last:r};if(r.slot==='am'&&!group.am)group.am=r;if(r.slot==='pm'&&!group.pm)group.pm=r;grouped.set(name,group)}
-  $('rows').replaceChildren();for(const group of grouped.values()){const tr=document.createElement('tr');cell(tr,group.name);cell(tr,scoreText(group.am),'score');cell(tr,scoreText(group.pm),'score');codeCell(tr,group.last);$('rows').append(tr)}
-  $('stats').textContent=`${grouped.size} sürücü · Sabah ${[...grouped.values()].filter(x=>x.am).length} · Akşam ${[...grouped.values()].filter(x=>x.pm).length} · Toplam ${rows.length} kayıt`;
-  setDataMessage(rows.length?'Son yenileme: '+new Date().toLocaleTimeString('tr-TR'):'Bu tarihte görüntülenebilir sonuç bulunamadı. Hesabın okuma izni yoksa da sonuçlar boş görünebilir.');
- }catch(err){setDataMessage('Sonuçlar yüklenemedi: '+err.message+' (Oturum süresi dolduysa çıkış yapıp yeniden giriş yapın.)')}
- finally{busy=false;$('refresh').disabled=false}
-}
-$('loginForm').addEventListener('submit',async ev=>{
- ev.preventDefault();$('loginButton').disabled=true;setMessage('Giriş kontrol ediliyor…');
- try{
-  const email=$('email').value.trim(),password=$('password').value;
-  const d=await request('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}});
-  if(!d?.access_token)throw new Error('Giriş yanıtında oturum bilgisi bulunamadı.');
-  session={...d,obtained_at:Date.now()};storageSet(session);setMessage('');authenticated(d.user?.email||email);await load();
- }catch(err){setMessage('Giriş yapılamadı: '+err.message)}finally{$('loginButton').disabled=false}
-});
-$('logout').addEventListener('click',()=>{const access=session?.access_token;signedOut();if(access)request('/auth/v1/logout',{method:'POST',accessToken:access}).catch(()=>{})});
-$('refresh').addEventListener('click',load);$('date').addEventListener('change',load);$('date').value=today();
-(async()=>{const previous=storageGet();if(!previous?.access_token)return;session=previous;try{await ensureToken();authenticated(previous.user?.email);await load()}catch{signedOut()}})();
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const cell=(tr,txt)=>{let td=document.createElement('td');td.textContent=txt;tr.append(td);return td;};
+const levelCell=(tr,row)=>{const td=document.createElement('td');if(!row){td.textContent='—';tr.append(td);return;}const b=document.createElement('span');b.className='badge '+(['red','yellow','green'].includes(row.level)?row.level:'unknown');b.textContent=labels[row.level]||'Sınıflandırılmadı';td.append(b);tr.append(td)};
+async function refresh(){const date=$('date').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;const btn=$('refresh');btn.disabled=true;$('status').classList.remove('error');$('status').textContent='Kayıtlar yükleniyor…';try{
+const url=new URL(root+'/rest/v1/rota_real_results');url.searchParams.set('select','id,driver_name,slot,score,level,created_at');url.searchParams.set('day','eq.'+date);url.searchParams.set('order','created_at.desc');url.searchParams.set('limit','1000');
+const res=await fetch(url,{headers:{apikey:apiKey,Authorization:'Bearer '+apiKey},cache:'no-store'});
+if(!res.ok){let msg='Sunucu hatası: '+res.status;try{const e=await res.json();msg=e.message||msg}catch{}throw new Error(msg)}
+const rows=await res.json();if(!Array.isArray(rows))throw new Error('Beklenmeyen veri biçimi');
+const people=new Map();for(const item of rows){const name=(item.driver_name||'').trim();if(!name)continue;if(!people.has(name))people.set(name,{name});const person=people.get(name);if((item.slot==='am'||item.slot==='pm')&&!person[item.slot])person[item.slot]=item;}
+const tbody=$('rows');tbody.replaceChildren();for(const p of [...people.values()].sort((a,b)=>a.name.localeCompare(b.name,'tr'))){const tr=document.createElement('tr');cell(tr,p.name);cell(tr,p.am?.score!=null?p.am.score+'/100':'—');levelCell(tr,p.am);cell(tr,p.pm?.score!=null?p.pm.score+'/100':'—');levelCell(tr,p.pm);tbody.append(tr)}
+if(people.size===0){const tr=document.createElement('tr');const td=cell(tr,'Seçilen tarihte kayıt bulunamadı.');td.colSpan=5;tbody.append(tr)}
+$('summary').textContent=people.size+' sürücü · '+rows.filter(x=>x.slot==='am').length+' sabah kaydı · '+rows.filter(x=>x.slot==='pm').length+' akşam kaydı';$('status').textContent='Son yenileme: '+new Date().toLocaleTimeString('tr-TR');
+}catch(e){$('status').classList.add('error');$('status').textContent='Veriler okunamadı: '+e.message;}finally{btn.disabled=false}}
+$('date').value=today();$('date').addEventListener('change',refresh);$('refresh').addEventListener('click',refresh);refresh();
 </script></body></html>
